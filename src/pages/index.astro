@@ -1,0 +1,52 @@
+---
+import Index from "../components/index.astro";
+import Carrusel from "../components/carrusel.astro";
+import "../css/estilos.css";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>La magia de la Navidad</title>
+</head>
+<body>
+    <header class="cabecera text-center py-5">
+
+        <div class="container">
+            <h1>La magia de la Navidad</h1>
+            <p>Una época para compartir, querer, disfrutar y soñar</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card tarjeta-principal shadow">
+                    <div class="card-body p-4">
+                        <Index />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card tarjeta-carrusel shadow">
+                    <div class="card-body p-4">
+                        <Carrusel />
+                        <div class="text-center mt-4">
+                            <h2>Tienes un regalo</h2>
+                            <p>Pulsa el botón para ver una felicitación especial.</p>                                                           
+                            <a href="/felicitacion" class="btn btn-danger boton-felicitacion">Ver felicitación</a>                                                    
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        import "../js/script_carrusel.js";
+    </script>
+</body>
+</html>

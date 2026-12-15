@@ -1,0 +1,745 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #f3f0e9, #e5eee4, #f9e9e5);
+    color: #263c30;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #123d2b;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1150px;
+}
+
+.cabecera {
+    position: relative;
+    padding: 65px 20px !important;
+    color: #fffaf0;
+    background: linear-gradient(135deg, #09271b, #165638, #123d2b);
+    border-bottom: 7px solid #d7b75b;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.cabecera::before,
+.cabecera::after {
+    content: "✦";
+    position: absolute;
+    color: #f3d36a;
+    font-size: 35px;
+    opacity: 0.7;
+    animation: brillar 3s infinite alternate;
+}
+
+.cabecera::before {
+    top: 20px;
+    left: 10%;
+}
+
+.cabecera::after {
+    right: 10%;
+    bottom: 20px;
+}
+
+.cabecera h1 {
+    color: #fffaf0;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 3px 4px 5px rgba(0, 0, 0, 0.4);
+    margin-bottom: 15px;
+}
+
+.cabecera p {
+    color: #f3d36a;
+    font-size: 1.2rem;
+    margin-bottom: 0;
+}
+
+.card {
+    border: none !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shadow {
+    box-shadow: 0 8px 22px rgba(18, 61, 43, 0.15) !important;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(18, 61, 43, 0.22) !important;
+}
+
+.card-body {
+    padding: 25px !important;
+}
+
+.card-title {
+    color: #123d2b;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.card-text {
+    color: #46564b;
+    font-size: 1rem;
+}
+
+.tarjeta-principal {
+    background: linear-gradient(145deg, #fffdf6, #f5f0df);
+    border: 2px solid #d9c58b !important;
+}
+
+.tarjeta-navidad {
+    height: 100%;
+    background: #fffaf0;
+    border-top: 5px solid #1d6845 !important;
+}
+
+.tarjeta-navidad:hover {
+    border-top-color: #a51f30 !important;
+}
+
+.tarjeta-navidad .card-title {
+    font-size: 1.55rem;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #eadcae;
+}
+
+.tarjeta-navidad .card-text {
+    text-align: justify;
+}
+
+.tarjeta-frase {
+    background: linear-gradient(120deg, #123d2b, #1d6845);
+    border: 2px solid #d7b75b !important;
+}
+
+.frase-navidad {
+    color: #fff4d6;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    padding: 10px;
+}
+
+.lista-tradiciones {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.lista-tradiciones .list-group-item {
+    background: #f8f5e9;
+    color: #344a3b;
+    border: none;
+    border-bottom: 1px solid #e8dfc7;
+    padding: 12px 15px;
+    transition: background 0.25s ease, padding-left 0.25s ease;
+}
+
+.lista-tradiciones .list-group-item::before {
+    content: "✦ ";
+    color: #a51f30;
+    font-weight: bold;
+}
+
+.lista-tradiciones .list-group-item:hover {
+    background: #e8f0e6;
+    padding-left: 23px;
+}
+
+.tarjeta-carrusel {
+    background: linear-gradient(145deg, #fffaf0, #f2ead8);
+    border: 2px solid #d9c58b !important;
+}
+
+.carrusel {
+    background: #123d2b;
+    border: 3px solid #d7b75b !important;
+    border-radius: 18px !important;
+}
+
+.carrusel .card-body {
+    padding: 20px !important;
+}
+
+.carrusel .card-body > * {
+    color: #fffaf0;
+}
+
+.carrusel h2 {
+    color: #123d2b;
+}
+
+.carrusel h3 {
+    color: #f3d36a;
+    margin-top: 15px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.contenedor-imagenes {
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #09271b;
+}
+
+.foto-carrusel {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: aparecer 0.6s ease;
+}
+
+.foto-carrusel.activa {
+    display: block;
+}
+
+.foto-carrusel img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+}
+
+.foto-carrusel img:hover {
+    transform: scale(1.03);
+}
+
+.foto-carrusel h3 {
+    margin-bottom: 5px;
+}
+
+.btn {
+    border-radius: 30px !important;
+    padding: 11px 25px !important;
+    font-weight: bold !important;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease !important;
+}
+
+.btn-success {
+    background: #1d6845 !important;
+    border: 2px solid #d7b75b !important;
+    color: #fffaf0 !important;
+}
+
+.btn-success:hover {
+    background: #a51f30 !important;
+    border-color: #f3d36a !important;
+    transform: scale(1.06);
+}
+
+.btn-danger {
+    background: #a51f30 !important;
+    border: 2px solid #d7b75b !important;
+    color: #fffaf0 !important;
+}
+
+.btn-danger:hover {
+    background: #791522 !important;
+    border-color: #f3d36a !important;
+    transform: translateY(-3px) scale(1.04);
+}
+
+.btn-outline-light {
+    color: #fffaf0 !important;
+    border: 2px solid #f3d36a !important;
+}
+
+.btn-outline-light:hover {
+    background: #f3d36a !important;
+    color: #123d2b !important;
+    transform: scale(1.04);
+}
+
+.boton-carrusel {
+    min-width: 130px;
+}
+
+.boton-felicitacion {
+    margin-top: 10px;
+}
+
+.tarjeta-pagina-felicitacion {
+    background: linear-gradient(145deg, #fffaf0, #eee5d1);
+    border: 3px solid #d7b75b !important;
+}
+
+.tarjeta-presentacion {
+    background: linear-gradient(135deg, #09271b, #1d6845);
+    border: 3px solid #d7b75b !important;
+    padding: 10px;
+}
+
+.tarjeta-presentacion h1 {
+    color: #fffaf0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 20px;
+}
+
+.tarjeta-presentacion p {
+    color: #f3d36a;
+    font-size: 1.15rem;
+}
+
+.enlace-inicio {
+    margin-top: 15px;
+}
+
+.tarjeta-sorpresa {
+    background: linear-gradient(145deg, #fffaf0, #f4e9d4);
+    border: 2px solid #d7b75b !important;
+}
+
+.tarjeta-sorpresa h2 {
+    color: #a51f30;
+}
+
+.tarjeta-regalo {
+    max-width: 650px;
+    margin: 25px auto 0;
+    background: linear-gradient(145deg, #fffdf6, #f3e8d2);
+    border: 3px solid #d7b75b !important;
+}
+
+.tarjeta-regalo .card-title {
+    color: #123d2b;
+    font-size: 1.7rem;
+}
+
+.tarjeta-regalo .card-text {
+    color: #79513a;
+}
+
+.regalo {
+    position: relative;
+    display: block;
+    width: 190px;
+    height: 190px;
+    margin: 35px auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.regalo:hover {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.regalo:disabled {
+    cursor: default;
+}
+
+.regalo.abierto {
+    animation: abrirRegalo 0.8s ease forwards;
+}
+
+.caja-regalo {
+    position: absolute;
+    width: 150px;
+    height: 105px;
+    bottom: 10px;
+    left: 20px;
+    background: linear-gradient(135deg, #c82b40, #8e1728);
+    border: 3px solid #791522;
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cinta-vertical {
+    position: absolute;
+    width: 27px;
+    height: 100%;
+    top: 0;
+    left: 59px;
+    background: linear-gradient(90deg, #f3d36a, #ffe9a1, #d7b75b);
+}
+
+.cinta-horizontal {
+    position: absolute;
+    width: 100%;
+    height: 23px;
+    top: 38px;
+    left: 0;
+    background: linear-gradient(180deg, #ffe9a1, #d7b75b);
+}
+
+.tapa-regalo {
+    position: absolute;
+    width: 170px;
+    height: 35px;
+    bottom: 112px;
+    left: 10px;
+    z-index: 2;
+    background: linear-gradient(135deg, #e43c50, #a51f30);
+    border: 3px solid #791522;
+    border-radius: 8px;
+    transform-origin: left bottom;
+    transition: transform 0.8s ease;
+}
+
+.lazo {
+    position: absolute;
+    width: 55px;
+    height: 28px;
+    top: -25px;
+    left: 54px;
+    border: 8px solid #d7b75b;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(-15deg);
+}
+
+.lazo::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 28px;
+    top: -8px;
+    left: -8px;
+    border: 8px solid #f3d36a;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(65deg);
+}
+
+.regalo.abierto .tapa-regalo {
+    transform: translate(-45px, -65px) rotate(-35deg);
+}
+
+.regalo.abierto .caja-regalo {
+    animation: brillarRegalo 1s ease;
+}
+
+.regalo:focus-visible {
+    outline: 3px solid #1d6845;
+    outline-offset: 8px;
+}
+
+.audio-navidad {
+    display: none;
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.audio-navidad.visible {
+    display: block;
+    animation: aparecer 1s ease;
+}
+
+.contenido-sorpresa {
+    position: relative;
+    margin-top: 30px;
+    padding: 25px 15px;
+    background: linear-gradient(145deg, #e8f2e7, #fffaf0);
+    border: 2px solid #d7b75b;
+    border-radius: 18px;
+    overflow: hidden;
+    animation: aparecer 1s ease;
+}
+
+.contenido-sorpresa h2 {
+    position: relative;
+    z-index: 2;
+    color: #a51f30;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    margin-bottom: 20px;
+}
+
+.contenido-sorpresa p {
+    position: relative;
+    z-index: 2;
+    color: #344a3b;
+    font-size: 1.05rem;
+}
+
+.gato-navidad {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 20px auto;
+    border: 5px solid #fffaf0;
+    border-radius: 18px;
+    box-shadow: 0 7px 18px rgba(18, 61, 43, 0.2);
+    transition: transform 0.4s ease;
+}
+
+.gato-navidad:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+
+/* =========================================
+   NIEVE MÁS VISIBLE
+========================================= */
+
+.nieve {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.copo {
+    position: absolute;
+    top: -35px;
+    color: #4386b5;
+    font-size: 28px;
+    font-weight: bold;
+    opacity: 0;
+    -webkit-text-stroke: 0.7px #ffffff;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #4386b5,
+        1px 2px 4px rgba(0, 0, 0, 0.4);
+    animation: caerNieve 5s linear infinite;
+}
+
+.copo:nth-child(1) { 
+    left: 5%; 
+    animation-duration: 5s; 
+}
+
+.copo:nth-child(2) { 
+    left: 14%; 
+    animation-duration: 7s; 
+    animation-delay: 1s; 
+    font-size: 20px; 
+}
+.copo:nth-child(3) { 
+    left: 23%; 
+    animation-duration: 6s; 
+    animation-delay: 2s; 
+}
+.copo:nth-child(4) { 
+    left: 32%; 
+    animation-duration: 8s; 
+    animation-delay: 0.5s; 
+}
+.copo:nth-child(5) { 
+    left: 41%; 
+    animation-duration: 5.5s; 
+    animation-delay: 1.5s; 
+}
+.copo:nth-child(6) { 
+    left: 50%; 
+    animation-duration: 7.5s; 
+    animation-delay: 2.5s; 
+}
+.copo:nth-child(7) { 
+    left: 59%; 
+    animation-duration: 6s; 
+    animation-delay: 0.8s; 
+}
+.copo:nth-child(8) { 
+    left: 68%; 
+    animation-duration: 8s; 
+    animation-delay: 1.8s; 
+}
+.copo:nth-child(9) { 
+    left: 77%; 
+    animation-duration: 5s; 
+    animation-delay: 2.8s; 
+}
+.copo:nth-child(10) { 
+    left: 86%; 
+    animation-duration: 7s; 
+    animation-delay: 0.3s; 
+}
+.copo:nth-child(11) { 
+    left: 93%; 
+    animation-duration: 6.5s; 
+    animation-delay: 1.3s; 
+}
+.copo:nth-child(12) { 
+    left: 36%; 
+    animation-duration: 9s; 
+    animation-delay: 3s; 
+    font-size: 19px; 
+}
+
+@keyframes caerNieve {
+    0% {
+        transform: translateY(-30px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(180px) translateX(25px) rotate(180deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(420px) translateX(-20px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes abrirRegalo {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes brillarRegalo {
+    0% {
+        box-shadow: 0 0 0 rgba(243, 211, 106, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(243, 211, 106, 0.9);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(243, 211, 106, 0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .cabecera {
+        padding: 45px 15px !important;
+    }
+
+    .cabecera h1 {
+        font-size: 2.2rem;
+    }
+
+    .cabecera p {
+        font-size: 1rem;
+    }
+
+    .card-body {
+        padding: 18px !important;
+    }
+
+    .contenedor-imagenes {
+        min-height: 300px;
+    }
+
+    .foto-carrusel img {
+        height: 250px;
+    }
+
+    .frase-navidad {
+        font-size: 1.15rem;
+    }
+
+    .tarjeta-regalo {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cabecera h1 {
+        font-size: 1.8rem;
+    }
+
+    .cabecera p {
+        font-size: 0.95rem;
+    }
+
+    .contenedor-imagenes {
+        min-height: 240px;
+    }
+
+    .foto-carrusel img {
+        height: 200px;
+    }
+
+    .foto-carrusel h3 {
+        font-size: 1.2rem;
+    }
+
+    .boton-carrusel {
+        min-width: 0;
+        padding: 9px 15px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .regalo {
+        transform: scale(0.85);
+        margin: 20px auto;
+    }
+
+    .regalo:hover {
+        transform: scale(0.9) rotate(-3deg);
+    }
+
+    .contenido-sorpresa {
+        padding: 20px 10px;
+    }
+
+    .gato-navidad {
+        max-width: 100%;
+    }
+}

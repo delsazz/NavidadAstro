@@ -1,0 +1,28 @@
+---
+import Regalo from "./regalo.jsx";
+---
+
+<main class="container my-5">
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card tarjeta-presentacion shadow text-center">
+                <div class="card-body p-4">
+                    <h1>¡Feliz Navidad y próspero Año Nuevo!</h1>
+                    <p>La Navidad es más bonita cuando compartimos la ilusión.</p>
+                    <a href="/" class="btn btn-outline-light enlace-inicio">Volver a la página principal</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card tarjeta-sorpresa shadow text-center">
+                <div class="card-body p-4">
+                    <h2>Hay un regalo para ti</h2>
+                    <p>Pulsa en el regalo para ver tu felicitación.</p>                
+                    <Regalo client:load />
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
